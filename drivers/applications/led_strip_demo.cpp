@@ -73,15 +73,21 @@ void application()
 {
   using namespace std::literals;
 
+  // for debugging :) 
+  auto console = resources::console();
   auto clock = resources::clock();
-  //   auto& console = *p_resources.terminal;
 
-  auto clock_pin = resources::output_pin_0();
-  auto data_pin = resources::output_pin_1();
+  // acquire STM32F103 Micromod pin G5 and G6
+  // these map to microcontroller PB13 and PB14 respectively
+  // these functions use the gpio_b manager to gain control of pins 13 and 14
+  auto clock_pin = resources::output_pin_led_g5();
+  auto data_pin = resources::output_pin_led_g6();
 
   light_strip<35> lights;
   sk9822 driver(clock_pin, data_pin, clock);
   light_strip_util::set_all(lights, colors::BLACK);
+
+  hal::print<64>(*console, "\n2");
 
   rgb_brightness ON, OFF;
   ON.set(0xff, 0x00, 0x00, 0b11111);
@@ -91,8 +97,13 @@ void application()
                             .driver = &driver,
                             .clock = clock };
 
+
+  hal::print<64>(*console, "\n3");
+
   // beedoo_beedoo_beedoo(hardware, hal::color::red, hal::color::black, 100ms);
   ramp_up_ramp_down(hardware);
+
+  hal::print<64>(*console, "\n4");
 
   while (true) {
     // Print message

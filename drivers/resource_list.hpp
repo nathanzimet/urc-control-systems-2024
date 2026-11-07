@@ -81,6 +81,8 @@ hal::v5::strong_ptr<hal::output_pin> output_pin_1();
 hal::v5::strong_ptr<hal::output_pin> output_pin_2();
 hal::v5::strong_ptr<hal::output_pin> output_pin_3();
 hal::v5::strong_ptr<hal::output_pin> output_pin_4();
+hal::v5::strong_ptr<hal::output_pin> output_pin_led_g5(); // gpio_b pin 13
+hal::v5::strong_ptr<hal::output_pin> output_pin_led_g6(); // gpio_b pin 14
 hal::v5::strong_ptr<hal::pwm16_channel> pwm_channel_0();
 hal::v5::strong_ptr<hal::pwm16_channel> pwm_channel_1();
 hal::v5::strong_ptr<hal::adc> adc_0();

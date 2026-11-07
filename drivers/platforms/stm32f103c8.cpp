@@ -72,6 +72,13 @@ std::pmr::polymorphic_allocator<> driver_allocator()
   return gpio;
 }
 
+/* 10/31 Adding gpio_g to access pings G5 and G6 in the hub for LED lightstrip*/
+[[maybe_unused]] static auto& gpio_g()
+{
+  static hal::stm32f1::gpio<st_peripheral::gpio_g> gpio;
+  return gpio;
+}
+
 static hal::v5::optional_ptr<hal::cortex_m::dwt_counter> clock_ptr;
 hal::v5::strong_ptr<hal::steady_clock> clock()
 {
@@ -232,6 +239,30 @@ hal::v5::strong_ptr<hal::output_pin> output_pin_4()
   }
   return output_pin_4_ptr;
 }
+
+/* 10/31 Adding output pins to target pin G5 (PB13) for the LED lightstrip*/
+static hal::v5::optional_ptr<hal::output_pin> output_pin_led_g5_ptr;
+hal::v5::strong_ptr<hal::output_pin> output_pin_led_g5()
+{
+  if (not output_pin_led_g5_ptr) {
+    output_pin_led_g5_ptr =
+      hal::v5::make_strong_ptr<decltype(gpio_b().acquire_output_pin(13))>(
+        driver_allocator(), gpio_b().acquire_output_pin(13));
+  }
+  return output_pin_led_g5_ptr;
+}
+/* 10/31 Adding output pins to target pin G6 (PB14) for the LED lightstrip*/
+static hal::v5::optional_ptr<hal::output_pin> output_pin_led_g6_ptr;
+hal::v5::strong_ptr<hal::output_pin> output_pin_led_g6()
+{
+  if (not output_pin_led_g6_ptr) {
+    output_pin_led_g6_ptr =
+      hal::v5::make_strong_ptr<decltype(gpio_b().acquire_output_pin(14))>(
+        driver_allocator(), gpio_b().acquire_output_pin(14));
+  }
+  return output_pin_led_g6_ptr;
+}
+/* end add for LED pins*/
 
 [[maybe_unused]] static auto& timer1()
 {
